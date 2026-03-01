@@ -1,0 +1,87 @@
+[gd_scene format=3 uid="uid://cusmadnqn4eu7"]
+
+[ext_resource type="Texture2D" uid="uid://b4ir5t2fgkxat" path="res://Assets/Shark/Red Shark (1).png" id="1_qd6dq"]
+[ext_resource type="Script" uid="uid://c3843n60vy0tn" path="res://Scripts/shark.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://c04v7ynu6vuar" path="res://Levels/Shark Teeth (4).png" id="3_iwaio"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ahrws"]
+atlas = ExtResource("1_qd6dq")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_iwaio"]
+atlas = ExtResource("1_qd6dq")
+region = Rect2(128, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_taeaj"]
+atlas = ExtResource("1_qd6dq")
+region = Rect2(0, 128, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_60bws"]
+atlas = ExtResource("1_qd6dq")
+region = Rect2(128, 128, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d2wht"]
+atlas = ExtResource("1_qd6dq")
+region = Rect2(256, 128, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qfx01"]
+atlas = ExtResource("3_iwaio")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_q5vyy"]
+atlas = ExtResource("3_iwaio")
+region = Rect2(128, 0, 128, 128)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_qfx01"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ahrws")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_iwaio")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 3.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_taeaj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_60bws")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d2wht")
+}],
+"loop": true,
+"name": &"move",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qfx01")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_q5vyy")
+}],
+"loop": true,
+"name": &"recite",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ahrws"]
+radius = 29.017237
+
+[node name="Shark" type="CharacterBody2D" unique_id=960378305]
+script = ExtResource("1_script")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1676652228]
+sprite_frames = SubResource("SpriteFrames_qfx01")
+animation = &"recite"
+frame_progress = 0.08048632
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1817076617]
+position = Vector2(0, -10)
+shape = SubResource("CircleShape2D_ahrws")

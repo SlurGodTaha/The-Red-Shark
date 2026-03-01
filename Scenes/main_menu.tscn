@@ -1,0 +1,122 @@
+[gd_scene format=3 uid="uid://bgg2383mp6mko"]
+
+[ext_resource type="Texture2D" uid="uid://b46mpw7c1xbiy" path="res://Assets/Extra/MENU (1).png" id="1_28flt"]
+[ext_resource type="Script" uid="uid://dc55xw6yfsxy2" path="res://Scripts/main_menu.gd" id="1_script"]
+[ext_resource type="FontFile" uid="uid://cv7eeave328li" path="res://Fonts/PressStart2P-Regular.ttf" id="3_font"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qgq2k"]
+bg_color = Color(0.9, 0.12, 0.14, 1)
+border_width_left = 6
+border_width_top = 6
+border_width_right = 6
+border_width_bottom = 12
+border_color = Color(0.06, 0.09, 0.12, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+expand_margin_bottom = 6.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_s35f8"]
+bg_color = Color(0.7, 0.06, 0.08, 1)
+border_width_left = 6
+border_width_top = 12
+border_width_right = 6
+border_width_bottom = 6
+border_color = Color(0.06, 0.09, 0.12, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_b7x5q"]
+bg_color = Color(0.98, 0.29, 0.31, 1)
+border_width_left = 6
+border_width_top = 6
+border_width_right = 6
+border_width_bottom = 12
+border_color = Color(0.06, 0.09, 0.12, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+expand_margin_bottom = 6.0
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_pntf6"]
+
+[node name="Control" type="Control" unique_id=454561281]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_script")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1804946458]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -3.0
+offset_top = -4.0000153
+offset_right = 778.3334
+offset_bottom = 441.33337
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("1_28flt")
+
+[node name="TitleLabel" type="Label" parent="." unique_id=987654321]
+layout_mode = 0
+offset_left = 226.0
+offset_top = 80.0
+offset_right = 926.0
+offset_bottom = 200.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0.9, 0.12, 0.14, 1)
+theme_override_colors/font_outline_color = Color(0.06, 0.09, 0.12, 1)
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 12
+theme_override_constants/outline_size = 16
+theme_override_fonts/font = ExtResource("3_font")
+theme_override_font_sizes/font_size = 64
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="StartButton" type="Button" parent="." unique_id=588443678]
+layout_mode = 0
+offset_left = 426.0
+offset_top = 364.0
+offset_right = 726.0
+offset_bottom = 440.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.06, 0.09, 0.12, 1)
+theme_override_constants/outline_size = 8
+theme_override_fonts/font = ExtResource("3_font")
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxFlat_qgq2k")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_s35f8")
+theme_override_styles/hover = SubResource("StyleBoxFlat_b7x5q")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_pntf6")
+text = "START GAME"
+
+[node name="ExitButton" type="Button" parent="." unique_id=840403118]
+layout_mode = 0
+offset_left = 426.0
+offset_top = 461.0
+offset_right = 726.0
+offset_bottom = 531.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.06, 0.09, 0.12, 1)
+theme_override_constants/outline_size = 8
+theme_override_fonts/font = ExtResource("3_font")
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxFlat_qgq2k")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_s35f8")
+theme_override_styles/hover = SubResource("StyleBoxFlat_b7x5q")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_pntf6")
+text = "EXIT"
+
+[connection signal="pressed" from="StartButton" to="." method="_on_start_button_pressed"]
+[connection signal="pressed" from="ExitButton" to="." method="_on_exit_button_pressed"]

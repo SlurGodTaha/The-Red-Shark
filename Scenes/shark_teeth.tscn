@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://dy2qc6c5s7rw6"]
+
+[ext_resource type="Texture2D" uid="uid://ds0xkpwtefc6c" path="res://Assets/Extra/Shark Teeth.png" id="1_r6ibc"]
+[ext_resource type="Script" uid="uid://btx5tow3alhq3" path="res://Scripts/shark_teeth.gd" id="2_script"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_jneqq"]
+radius = 8.999998
+
+[node name="shark_teeth" type="Area2D" unique_id=1302727688 groups=["player_projectiles"]]
+position = Vector2(0.1, 0)
+collision_layer = 4
+collision_mask = 3
+script = ExtResource("2_script")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=379423975]
+position = Vector2(-0.100001335, 0)
+scale = Vector2(0.033251956, 0.02959424)
+texture = ExtResource("1_r6ibc")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=991943860]
+position = Vector2(0.9, -1)
+shape = SubResource("CircleShape2D_jneqq")
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=1246885698]
+position = Vector2(10.9, -23)
+rect = Rect2(-21.1, 12, 21.099998, 20)
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="screen_exited" from="VisibleOnScreenNotifier2D" to="." method="_on_screen_exited"]

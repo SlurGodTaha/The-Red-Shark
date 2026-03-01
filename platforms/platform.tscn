@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://cepw8cd3ccsvx"]
+
+[ext_resource type="Texture2D" uid="uid://bddcgex4vxnpn" path="res://Assets/Tilemaps images/1.png" id="1_64b0s"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_w7mls"]
+radius = 35.272026
+height = 271.74112
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_avbr7"]
+radius = 54.037025
+
+[node name="platform" type="AnimatableBody2D" unique_id=1717322819]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2070807677]
+texture = ExtResource("1_64b0s")
+region_enabled = true
+region_rect = Rect2(0, 359.1024, 312.21313, 256.86832)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=896991553]
+position = Vector2(-4, 3)
+rotation = -1.5271631
+shape = SubResource("CapsuleShape2D_w7mls")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="." unique_id=1166698730]
+position = Vector2(-4, 23)
+rotation = -1.5271631
+shape = SubResource("CircleShape2D_avbr7")

@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://missile_small"]
+
+[ext_resource type="Texture2D" path="res://Assets/Extra/missiles.png" id="1_missile"]
+[ext_resource type="Script" path="res://Scripts/missile.gd" id="2_script"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_small"]
+size = Vector2(24, 8)
+
+[node name="MissileSmall" type="Area2D"]
+script = ExtResource("2_script")
+monitoring = true
+monitorable = false
+speed = 500.0
+damage = 1.0
+lifetime = 7.0
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_missile")
+region_enabled = true
+region_rect = Rect2(0, 0, 64, 32)
+scale = Vector2(0.5, 0.5)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_small")

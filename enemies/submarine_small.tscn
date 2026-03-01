@@ -1,0 +1,24 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" uid="uid://d35hvu3km1c86" path="res://Assets/Extra/submarines (1).png" id="1_tex"]
+[ext_resource type="Script" path="res://Scripts/submarine_small.gd" id="2_script"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_small"]
+radius = 18.0
+height = 60.0
+
+[node name="SubmarineSmall" type="CharacterBody2D"]
+script = ExtResource("2_script")
+scale = Vector2(1.2, 1.2)
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_tex")
+region_enabled = true
+region_rect = Rect2(0, 0, 128, 64)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CapsuleShape2D_small")
+rotation = 1.5708
+
+[node name="MissileSpawn" type="Marker2D" parent="."]
+position = Vector2(55, 0)

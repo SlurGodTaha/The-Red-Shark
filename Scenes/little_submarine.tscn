@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://b148ol512gxoe"]
+
+[ext_resource type="Texture2D" uid="uid://cowqc28s7kwk7" path="res://Assets/Extra/submarines.png" id="1_npdy5"]
+[ext_resource type="Script" uid="uid://cacc4mvke1qp5" path="res://Scripts/submarine_small.gd" id="2_script"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_kbivb"]
+radius = 62.0
+height = 152.0
+
+[node name="little submarine" type="CharacterBody2D" unique_id=1934227146]
+script = ExtResource("2_script")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=16479415]
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("1_npdy5")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1568159942]
+position = Vector2(12, 24)
+rotation = -4.6984262
+shape = SubResource("CapsuleShape2D_kbivb")

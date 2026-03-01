@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://06nkb8sqyfit"]
+
+[ext_resource type="Texture2D" uid="uid://d35hvu3km1c86" path="res://Assets/Extra/submarines (1).png" id="1_8tlkg"]
+[ext_resource type="Script" uid="uid://dui6rux6ljbsg" path="res://Scripts/submarine_large.gd" id="2_script"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hcfo4"]
+size = Vector2(400, 100)
+
+[node name="large submarine" type="CharacterBody2D" unique_id=1854598488]
+script = ExtResource("2_script")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1159657993]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("1_8tlkg")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=162343579]
+position = Vector2(12, 14)
+shape = SubResource("RectangleShape2D_hcfo4")

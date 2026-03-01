@@ -1,0 +1,227 @@
+[gd_scene format=3 uid="uid://7hm7gesnkxw5"]
+
+[ext_resource type="Texture2D" uid="uid://dp5aair2clybi" path="res://Assets/Background Images/level1 (1).png" id="1_dilhk"]
+[ext_resource type="PackedScene" uid="uid://cusmadnqn4eu7" path="res://Scenes/Shark.tscn" id="2_dilhk"]
+[ext_resource type="Texture2D" uid="uid://bddcgex4vxnpn" path="res://Assets/Tilemaps images/1.png" id="3_3mhv4"]
+[ext_resource type="PackedScene" uid="uid://beklnqfyptj56" path="res://Scenes/portal.tscn" id="4_rf6l5"]
+[ext_resource type="FontFile" uid="uid://cv7eeave328li" path="res://Fonts/PressStart2P-Regular.ttf" id="5_rs4xw"]
+[ext_resource type="PackedScene" uid="uid://djd1i65mi4wlq" path="res://Scenes/pearl.tscn" id="5_syshm"]
+[ext_resource type="PackedScene" uid="uid://dfn023t6thoyw" path="res://enemies/sea_creature_enemy.tscn" id="6_77x7w"]
+[ext_resource type="Script" uid="uid://b7lmd5akmjc21" path="res://Scripts/level_manager.gd" id="6_levelmgr"]
+[ext_resource type="PackedScene" path="res://Scenes/health_ui.tscn" id="7_healthui"]
+[ext_resource type="PackedScene" uid="uid://cdllliy7grhln" path="res://enemies/sea_worm.tscn" id="7_xoyoh"]
+[ext_resource type="PackedScene" uid="uid://bxbyi272sqto6" path="res://enemies/jellyfishenemy.tscn" id="8_f4pg2"]
+[ext_resource type="PackedScene" uid="uid://06nkb8sqyfit" path="res://Scenes/large_submarine.tscn" id="8_xoyoh"]
+[ext_resource type="PackedScene" uid="uid://b148ol512gxoe" path="res://Scenes/little_submarine.tscn" id="9_f4pg2"]
+[ext_resource type="PackedScene" path="res://Scenes/pause_menu.tscn" id="10_pause"]
+[ext_resource type="Texture2D" uid="uid://c0hp6mips4amo" path="res://Assets/Tilemaps images/elements.png" id="11_62b6n"]
+[ext_resource type="Script" uid="uid://b5jxbc70mdqy0" path="res://Scripts/fade_label.gd" id="12_fade"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_34erp"]
+texture = ExtResource("11_62b6n")
+texture_region_size = Vector2i(128, 128)
+0:0/0 = 0
+0:7/0 = 0
+1:7/0 = 0
+6:6/size_in_atlas = Vector2i(2, 2)
+6:6/0 = 0
+6:6/0/z_index = -1
+2:7/size_in_atlas = Vector2i(2, 1)
+2:7/0 = 0
+0:3/size_in_atlas = Vector2i(2, 2)
+0:3/0 = 0
+0:3/0/z_index = -1
+0:3/0/y_sort_origin = -1
+
+[sub_resource type="TileSet" id="TileSet_lk57d"]
+tile_size = Vector2i(128, 128)
+sources/0 = SubResource("TileSetAtlasSource_34erp")
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_k2bse"]
+texture = ExtResource("3_3mhv4")
+texture_region_size = Vector2i(128, 128)
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-64, -64, 64, -64, 64, 38.66667, -64, 38)
+4:0/0 = 0
+4:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-64, -64, 50.735138, -64, 50.38403, 38.97301, -64, 39.15944)
+1:1/0 = 0
+2:1/0 = 0
+3:1/0 = 0
+0:5/size_in_atlas = Vector2i(2, 2)
+0:5/0 = 0
+2:5/size_in_atlas = Vector2i(3, 2)
+2:5/0 = 0
+2:3/size_in_atlas = Vector2i(3, 2)
+2:3/0 = 0
+0:3/size_in_atlas = Vector2i(2, 2)
+0:3/0 = 0
+0:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-64, -6.4533386, 47.81093, -7.2854767, 49.297382, 68.113174, 9.031582, 67.36054, -14.299591, 81.73979, -64, 82)
+6:7/size_in_atlas = Vector2i(2, 1)
+6:7/0 = 0
+6:7/0/physics_layer_0/polygon_0/points = PackedVector2Array(-36.42738, -40.52545, 127.20098, -39.808624, 127.82299, 63.755997, -37.913345, 64)
+1:0/size_in_atlas = Vector2i(3, 1)
+1:0/0 = 0
+1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-191.69907, -62.837227, 192.60976, -62.38188, 192.512, 38.875607, -191.69907, 39.159428)
+0:2/0 = 0
+0:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-57.846897, -64, -58.46891, -6.2200966, -49.138767, 2.488041, -19.593304, 2.7990456, 4.3540688, 16.172253, 64, 16.172256, 64, -64)
+0:1/0 = 0
+4:2/0 = 0
+4:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-64, 15.805267, -15.805265, 15.805267, 6.397373, 3.3868408, 36.502644, 3.3868408, 45.91054, -6.3973694, 45.910538, -64, -64, -64)
+4:1/0 = 0
+1:2/0 = 0
+1:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-64, -64, -64, 17.333328, 64, 16.172256, 64, -64)
+2:2/0 = 0
+2:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-64, -64, -64, 17.333328, 64, 16.172256, 64, -64)
+3:2/0 = 0
+3:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-64, -64, -64, 17.333328, 64, 16.172256, 64, -64)
+
+[sub_resource type="TileSet" id="TileSet_syshm"]
+tile_size = Vector2i(128, 128)
+physics_layer_0/collision_layer = 1
+physics_layer_1/collision_layer = 1
+sources/0 = SubResource("TileSetAtlasSource_k2bse")
+
+[node name="Level 1" type="Node2D" unique_id=1507214655]
+script = ExtResource("6_levelmgr")
+next_level_path = "res://Levels/level_2.tscn"
+enemies = 2
+
+[node name="sea creatures" type="Node" parent="." unique_id=1925287204]
+
+[node name="little submarine" parent="sea creatures" unique_id=1934227146 instance=ExtResource("9_f4pg2")]
+position = Vector2(-13, 2043)
+
+[node name="jellyfishenemy2" parent="sea creatures" unique_id=1203188736 instance=ExtResource("8_f4pg2")]
+position = Vector2(1274, 2826)
+
+[node name="large submarine" parent="sea creatures" unique_id=1854598488 instance=ExtResource("8_xoyoh")]
+position = Vector2(77, 3369)
+
+[node name="jellyfishenemy" parent="sea creatures" unique_id=1700100381 instance=ExtResource("8_f4pg2")]
+position = Vector2(-108, 2401)
+
+[node name="sea_worm" parent="sea creatures" unique_id=225822229 instance=ExtResource("7_xoyoh")]
+position = Vector2(-20, 603)
+
+[node name="sea_creature_enemy" parent="sea creatures" unique_id=1639182212 instance=ExtResource("6_77x7w")]
+position = Vector2(137, 1459)
+
+[node name="Tiles" type="Node" parent="." unique_id=1353751271]
+
+[node name="elements" type="TileMap" parent="Tiles" unique_id=1224172782]
+tile_set = SubResource("TileSet_lk57d")
+rendering_quadrant_size = 128
+format = 2
+layer_0/tile_data = PackedInt32Array(917511, 0, 3)
+
+[node name="Floor" type="TileMap" parent="Tiles" unique_id=412045052]
+tile_set = SubResource("TileSet_syshm")
+rendering_quadrant_size = 128
+format = 2
+layer_0/tile_data = PackedInt32Array(131068, 65536, 1342177280, 196604, 65536, 1342177280, 262140, 65536, 1342177280, 327676, 65536, 1342177280, 393212, 65536, 1342177280, 458748, 65536, 1342177280, 524284, 65536, 1342177280, 589820, 65536, 1342177280, 655356, 65536, 1342177280, 720892, 65536, 1342177280, 917500, 65536, 1342177280, 983036, 65536, 1342177280, 1048572, 65536, 1342177280, 1114108, 65536, 1342177280, 1179644, 65536, 1342177280, 1245180, 65536, 1342177280, 1310716, 65536, 1342177280, 1376252, 65536, 1342177280, 1441788, 65536, 1342177280, 1507324, 65536, 1342177280, 1572860, 65536, 1342177280, 1769468, 65536, 1342177280, 1835004, 65536, 1342177280, 1900540, 65536, 1342177280, 1966076, 65536, 1342177280, 2031612, 65536, 1342177280, 2097148, 65536, 1342177280, 2162684, 65536, 1342177280, 2228220, 65536, 1342177280, 2293756, 65536, 1342177280, 2359292, 65536, 1342177280, 2424828, 65536, 1342177280, 2490364, 65536, 1342177280, 2555900, 65536, 1342177280, 2621436, 65536, 1342177280, 2686972, 65536, 1342177280, 2752508, 65536, 1342177280, 2818044, 65536, 1342177280, 2883580, 65536, 1342177280, 2949116, 65536, 1342177280, 3014652, 65536, 1342177280, 3080188, 65536, 1342177280, 3145724, 65536, 1342177280, 3342332, 65536, 1342177280, 3407868, 65536, 1342177280, 3473404, 65536, 1342177280, 3538940, 65536, 1342177280, 3604476, 65536, 1342177280, 3670012, 65536, 1342177280, 3735548, 65536, 1342177280, 3407870, 65536, 805306368, 3407871, 65536, 805306368, 3342336, 65536, 805306368, 3342337, 65536, 805306368, 3342338, 65536, 805306368, 3342339, 65536, 805306368, 3342340, 65536, 805306368, 3342341, 65536, 805306368, 3342342, 65536, 805306368, 3342343, 65536, 805306368, 3342344, 65536, 805306368, 3342345, 65536, 805306368, 3342346, 65536, 805306368, 3342347, 65536, 805306368, 3211276, 65536, 1610612736, 3145740, 65536, 1610612736, 3080204, 65536, 1610612736, 3014668, 65536, 1610612736, 2949132, 65536, 1610612736, 2883596, 65536, 1610612736, 2818060, 65536, 1610612736, 2752524, 65536, 1610612736, 2686988, 65536, 1610612736, 2621452, 65536, 1610612736, 2555916, 65536, 1610612736, 2490380, 65536, 1610612736, 2424844, 65536, 1610612736, 2359308, 65536, 1610612736, 2293772, 65536, 1610612736, 2228236, 65536, 1610612736, 2162700, 65536, 1610612736, 2097164, 65536, 1610612736, 2031628, 65536, 1610612736, 1966092, 65536, 1610612736, 1769484, 65536, 1610612736, 1703948, 65536, 1610612736, 1638412, 65536, 1610612736, 1572876, 65536, 1610612736, 1507340, 65536, 1610612736, 1441804, 65536, 1610612736, 1376268, 65536, 1610612736, 1310732, 65536, 1610612736, 1245196, 65536, 1610612736, 1179660, 65536, 1610612736, 1114124, 65536, 1610612736, 1048588, 65536, 1610612736, 983052, 65536, 1610612736, 917516, 65536, 1610612736, 851980, 65536, 1610612736, 786444, 65536, 1610612736, 720908, 65536, 1610612736, 655372, 65536, 1610612736, 589836, 65536, 1610612736, 524300, 65536, 1610612736, 458764, 65536, 1610612736, 393228, 65536, 1610612736, 196620, 65536, 1610612736, 131084, 65536, 1610612736, 65548, 65536, 1610612736, 12, 65536, 1610612736, -65524, 65536, 1610612736, -3, 65536, 0, -2, 65536, 0, -1, 65536, 0, -65536, 65536, 0, -65535, 65536, 0, -65534, 65536, 0, -65533, 65536, 0, -65532, 65536, 0, -65531, 65536, 0, -65530, 65536, 0, -65529, 65536, 0, -65528, 65536, 0, -65527, 65536, 0, -65526, 65536, 0, 393214, 65536, 0, 327681, 65536, 0, 327683, 262144, 0, 524298, 65536, 0, 524295, 65536, 0, 524293, 0, 0, 786432, 65536, 2, 786433, 131072, 2, 786434, 196608, 2, 851967, 0, 2, 786435, 262144, 2, 720899, 262144, 1, 786431, 0, 1, 458762, 262144, 1, 983047, 131072, 2, 983048, 131072, 2, 983049, 262144, 2, 917513, 0, 1, 983046, 0, 2, 3014654, 65536, 0, 3014655, 65536, 0, 2949120, 65536, 0, 2949121, 65536, 0, 2949122, 65536, 0, 2949123, 65536, 0, 2949124, 65536, 0, 2949125, 65536, 0, 2949126, 65536, 0, 2949127, 65536, 0, 2949128, 65536, 0, 2949129, 65536, 0, 2949130, 65536, 0, 327678, 0, 1)
+
+[node name="UI" type="Node" parent="." unique_id=603496357]
+
+[node name="HealthUI" parent="UI" unique_id=1185762229 instance=ExtResource("7_healthui")]
+
+[node name="PauseMenu" parent="UI" unique_id=337651586 instance=ExtResource("10_pause")]
+
+[node name="PearlCounterUI" type="CanvasLayer" parent="UI" unique_id=134502743]
+
+[node name="Label" type="Label" parent="UI/PearlCounterUI" unique_id=76819847]
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 384.0
+offset_bottom = 60.0
+size_flags_horizontal = 4
+theme_override_fonts/font = ExtResource("5_rs4xw")
+theme_override_font_sizes/font_size = 18
+text = "Pearls: 0 / 0"
+
+[node name="IntroCanvas" type="CanvasLayer" parent="UI" unique_id=987123987]
+
+[node name="IntroLabel" type="Label" parent="UI/IntroCanvas" unique_id=384712894]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -20.0
+offset_bottom = -20.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("5_rs4xw")
+theme_override_font_sizes/font_size = 20
+text = "kill enemies and collect all labels to unlock portal"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+script = ExtResource("12_fade")
+
+[node name="SubHeadingLabel" type="Label" parent="UI/IntroCanvas" unique_id=484712895]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("5_rs4xw")
+theme_override_font_sizes/font_size = 14
+text = "SPACE to boost and SHIFT to shoot"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+script = ExtResource("12_fade")
+
+[node name="Player" type="Node" parent="." unique_id=420587552]
+
+[node name="Shark" parent="Player" unique_id=960378305 instance=ExtResource("2_dilhk")]
+position = Vector2(620, 393)
+rotation = 3.1241393
+
+[node name="Camera2D" type="Camera2D" parent="Player/Shark" unique_id=1779801222]
+position = Vector2(-0.46385336, -88.021484)
+zoom = Vector2(0.6, 0.6)
+limit_left = -374
+limit_top = -15
+limit_right = 1533
+limit_bottom = 5728
+position_smoothing_enabled = true
+
+[node name="background" type="Node" parent="." unique_id=1011004725]
+
+[node name="ParallaxBackground" type="ParallaxBackground" parent="background" unique_id=1198418168]
+
+[node name="ParallaxLayer" type="ParallaxLayer" parent="background/ParallaxBackground" unique_id=2060101811]
+
+[node name="Sprite2D" type="Sprite2D" parent="background/ParallaxBackground/ParallaxLayer" unique_id=443272932]
+position = Vector2(603.75, 3329.5002)
+scale = Vector2(1.0445312, 0.8766926)
+texture = ExtResource("1_dilhk")
+
+[node name="Portal" parent="background" unique_id=1852366419 instance=ExtResource("4_rf6l5")]
+z_index = -1
+position = Vector2(550.00006, 5012)
+scale = Vector2(20, 20)
+
+[node name="PromptLabel" type="Label" parent="background" unique_id=954679602]
+offset_left = 202.0
+offset_top = 4575.0
+offset_right = 203.0
+offset_bottom = 4598.0
+theme_override_fonts/font = ExtResource("5_rs4xw")
+theme_override_font_sizes/font_size = 40
+text = "Press E to recite"
+
+[node name="pearls" type="Node" parent="." unique_id=1694130971]
+
+[node name="Pearl4" parent="pearls" unique_id=718990924 instance=ExtResource("5_syshm")]
+position = Vector2(1063, 1882)
+
+[node name="Pearl" parent="pearls" unique_id=1687470909 instance=ExtResource("5_syshm")]
+position = Vector2(116, 585)
+
+[node name="Pearl2" parent="pearls" unique_id=2109325568 instance=ExtResource("5_syshm")]
+position = Vector2(1090, 979)
+
+[node name="Pearl3" parent="pearls" unique_id=1200086522 instance=ExtResource("5_syshm")]
+position = Vector2(331, 1472)

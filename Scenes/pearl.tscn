@@ -1,0 +1,83 @@
+[gd_scene format=3 uid="uid://djd1i65mi4wlq"]
+
+[ext_resource type="Texture2D" uid="uid://c5adc55cjx6by" path="res://Assets/Extra/Pearl Image (2).png" id="2_mxq4d"]
+[ext_resource type="Script" uid="uid://bvyc5eaasak6d" path="res://Scripts/pearl.gd" id="2_pearl"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vk3tp"]
+atlas = ExtResource("2_mxq4d")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dnrxm"]
+atlas = ExtResource("2_mxq4d")
+region = Rect2(128, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kdj20"]
+atlas = ExtResource("2_mxq4d")
+region = Rect2(256, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5cfue"]
+atlas = ExtResource("2_mxq4d")
+region = Rect2(384, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ysmyw"]
+atlas = ExtResource("2_mxq4d")
+region = Rect2(512, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_54x0m"]
+atlas = ExtResource("2_mxq4d")
+region = Rect2(640, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nvkay"]
+atlas = ExtResource("2_mxq4d")
+region = Rect2(768, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xp0hm"]
+atlas = ExtResource("2_mxq4d")
+region = Rect2(896, 0, 128, 128)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_cng1y"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vk3tp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dnrxm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kdj20")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5cfue")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ysmyw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_54x0m")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nvkay")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xp0hm")
+}],
+"loop": true,
+"name": &"default",
+"speed": 0.5
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_cng1y"]
+radius = 32.05897
+
+[node name="Pearl" type="Area2D" unique_id=1687470909]
+scale = Vector2(0.6, 0.6)
+monitorable = false
+script = ExtResource("2_pearl")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=392742230]
+sprite_frames = SubResource("SpriteFrames_cng1y")
+frame_progress = 0.7682155
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1985951547]
+shape = SubResource("CircleShape2D_cng1y")
